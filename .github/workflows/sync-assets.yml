@@ -47,8 +47,8 @@ jobs:
             "https://img.redbull.com/images/c_crop%2Cx_243%2Cy_0%2Ch_1080%2Cw_1620/c_fill%2Cw_1500%2Ch_1000/q_auto%2Cf_auto/redbullcom/2020/7/7/b4zfird9e7fauc3qwvbv/pubg-mobile-livik" \
             "https://cdn.neowin.com/news/images/uploaded/2020/08/1598292310_pubgmoile.jpg"
           fetch_image assets/games/banners/freefire-wide.jpg \
-            "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg" \
-            "https://prod.assets.earlygamecdn.com/images/Free-Fire-Codes_2025-11-20-093139_akqi.jpg?transform=Banner+Webp"
+            "https://prod.assets.earlygamecdn.com/images/Free-Fire-Codes_2025-11-20-093139_akqi.jpg?transform=Banner+Webp" \
+            "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg"
           fetch_image assets/games/banners/eafc-wide.webp \
             "https://gdm-universal-media.b-cdn.net/realsport-production/b4d5eb3e-fc-26-world-cup-mode.webp?height=840&width=1600" \
             "https://help.ea.com/_images/seegk6e7ypwi/3m6mCc1cM68w11tDu1BSzE/752564bc573005b45bbbeec23a802f78/fc-26-key-art.webp"
