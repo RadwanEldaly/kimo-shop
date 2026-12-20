@@ -1,6 +1,4 @@
-window.ASSET_MAP = {
-  "assets/logos/store-logo-sm.webp": "PLACEHOLDER"
-};
+window.ASSET_MAP = window.ASSET_MAP || {};
 
 window.resolveAsset = function (path) {
   if (!path) return "";
