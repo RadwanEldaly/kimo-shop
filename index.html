@@ -172,38 +172,20 @@
 
   <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
     <div class="checkout-backdrop" id="checkoutBackdrop"></div>
-    <section class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button type="button" class="checkout-close" id="checkoutClose" aria-label="إغلاق">×</button>
-      <span class="section-kicker">SECURE YOUR ORDER</span>
-      <h2 id="checkoutTitle">إتمام طلب الشحن</h2>
-      <div class="checkout-summary">
-        <div><small>اللعبة</small><strong id="checkoutGame"></strong></div>
-        <div><small>الباقة</small><strong id="checkoutPackage"></strong></div>
-        <div><small>الإجمالي</small><strong id="checkoutPrice"></strong></div>
-        <div><small>رقم الطلب</small><strong id="checkoutOrderId" dir="ltr"></strong></div>
-      </div>
+    <section class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" dir="rtl">
+      <header class="checkout-header"><div><span class="section-kicker">KIMO SHOP · CHECKOUT</span><h2 id="checkoutTitle">إتمام طلب الشحن</h2><p>بيانات بسيطة، تحويل، وبعدها نراجع طلبك.</p></div><button type="button" class="checkout-close" id="checkoutClose" aria-label="إغلاق">×</button></header>
+      <div class="checkout-progress"><span class="is-current">01 <small>بيانات الطلب</small></span><i></i><span>02 <small>الدفع والتأكيد</small></span></div>
+      <div class="checkout-summary"><div class="checkout-game-mark">PUBG</div><div class="checkout-summary-main"><small><span id="checkoutGame"></span> · <span id="checkoutPackage"></span></small><strong id="checkoutPrice"></strong></div><div class="checkout-order"><small>رقم الطلب</small><b id="checkoutOrderId" dir="ltr"></b></div></div>
       <form id="checkoutForm">
-        <label>اسمك (اختياري)<input id="checkoutName" type="text" maxlength="60" placeholder="اسم العميل"></label>
-        <label>Player ID <span aria-hidden="true">*</span><input id="checkoutPlayerId" type="text" maxlength="40" required placeholder="اكتب ID اللاعب"></label>
-        <label>طريقة الدفع
-          <select id="checkoutPayment">
-            <option value="instapay">InstaPay</option>
-            <option value="cash">اتصالات كاش</option>
-          </select>
-        </label>
-        <div class="checkout-pay-instructions">
-          <strong>تعليمات الدفع</strong>
-          <p>حوّل نفس المبلغ الموضح أعلاه. بعد التحويل اضغط «أرسلت التحويل» وأرسل رقم العملية وصورة الإيصال. لا يتم تنفيذ الشحن قبل مراجعة الدفع يدويًا.</p>
-          <div class="checkout-pay-actions">
-            <a id="checkoutInstapay" href="https://ipn.eg/S/kamalsayed2011/instapay/8kDLCx" target="_blank" rel="noopener">افتح InstaPay ↗</a>
-            <span>أو</span>
-            <span>اتصالات كاش: <b id="checkoutCashNumber">01151947558</b></span>
-            <button type="button" id="checkoutCopyCash">نسخ الرقم</button>
-          </div>
-        </div>
+        <div class="checkout-section-title"><span>1</span><div><b>بيانات حسابك</b><small>هنستخدمها لتحديد الحساب اللي هيتشحن.</small></div></div>
+        <label class="checkout-field">Player ID <em>* مطلوب</em><input id="checkoutPlayerId" type="text" inputmode="numeric" maxlength="40" required placeholder="اكتب ID اللاعب"></label>
+        <label class="checkout-field">اسمك <small>اختياري</small><input id="checkoutName" type="text" maxlength="60" placeholder="اسم العميل"></label>
+        <div class="checkout-section-title payment-title"><span>2</span><div><b>طريقة الدفع</b><small>اختار الطريقة المناسبة ليك.</small></div></div>
+        <label class="checkout-field">طريقة الدفع<select id="checkoutPayment"><option value="instapay">InstaPay</option><option value="cash">اتصالات كاش</option></select></label>
+        <div class="checkout-payment-box"><div class="checkout-payment-heading"><b>تعليمات التحويل</b><span>المبلغ المطلوب</span></div><strong class="checkout-amount"><span id="checkoutAmount">550</span> <small>جنيه</small></strong><p>حوّل نفس المبلغ الموضح. بعد التحويل ارجع واضغط الزر بالأسفل لإرسال رقم الطلب وبياناتك على واتساب.</p><a class="button button-primary button-full" id="checkoutInstapay" href="https://ipn.eg/S/kamalsayed2011/instapay/8kDLCx" target="_blank" rel="noopener">افتح InstaPay للتحويل ↗</a><div class="checkout-cash-line"><span>اتصالات كاش: <b id="checkoutCashNumber">01151947558</b></span><button type="button" id="checkoutCopyCash">نسخ الرقم</button></div></div>
         <p class="checkout-error" id="checkoutError" role="alert"></p>
-        <button class="button button-primary button-full" type="submit">أرسلت التحويل — أرسل الطلب على واتساب ↗</button>
-        <small class="checkout-footnote">رقم الطلب يُرسل لكمال داخل رسالة واتساب لربط التحويل بطلبك. تأكيد الدفع يتم بعد مراجعة الإيصال.</small>
+        <button class="button button-primary button-full checkout-submit" type="submit">تم التحويل — أرسل بيانات الطلب ↗</button>
+        <div class="checkout-note"><span>ⓘ</span><p>سيتم فتح واتساب برسالة جاهزة. أرسل معها صورة الإيصال ورقم العملية. مراجعة الدفع تتم يدويًا قبل تنفيذ الشحن.</p></div>
       </form>
     </section>
   </div>

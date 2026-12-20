@@ -175,10 +175,12 @@
     selectedPackage = {game,item,orderId:makeOrderId()};
     $("#checkoutGame").textContent = game.nameAr || game.name;
     $("#checkoutPackage").textContent = item.name || item.amount;
-    $("#checkoutPrice").textContent = `${item.price} ${item.currency || "ج"}${item.secondaryPrice ? " ("+item.secondaryPrice+")" : ""}`;
+    $("#checkoutPrice").textContent = `${item.price} ${item.currency || "ج"}`;
+    $("#checkoutAmount").textContent = item.price;
     $("#checkoutOrderId").textContent = selectedPackage.orderId;
     $("#checkoutCashNumber").textContent = C.payments?.etisalatCash?.number || "01151947558";
     $("#checkoutInstapay").href = C.payments?.instapay?.url || "#";
+    $("#checkoutAmount").textContent = item.price;
     $("#checkoutError").textContent = "";
     checkout.classList.add("is-open");
     checkout.setAttribute("aria-hidden","false");
@@ -222,7 +224,7 @@
       instructions,
       "",
       "بعد التحويل سأرسل رقم العملية وصورة الإيصال هنا. أرجو تأكيد استلام الدفع قبل تنفيذ الشحن."
-    ].join("\\n");
+    ].join("\n");
     const url=waUrl(message);
     if(url==="#"){ $("#checkoutError").textContent="رقم واتساب المتجر غير مضبوط.";return; }
     window.open(url,"_blank","noopener");
