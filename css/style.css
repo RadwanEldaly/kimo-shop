@@ -388,3 +388,100 @@ button { color: inherit; cursor: pointer; }
 body.checkout-open{overflow:hidden}
 @media(max-width:540px){.checkout-modal{align-items:flex-end;padding:0}.checkout-panel{width:100%;max-height:94dvh;padding:21px 16px calc(17px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}.checkout-header h2{font-size:1.32rem}.checkout-progress{margin:16px 0 13px}.checkout-summary{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:10px}.checkout-game-mark{width:36px;height:36px;font-size:.55rem}.checkout-summary-main strong{font-size:.9rem}.checkout-order b{font-size:.55rem}}
 @media(prefers-reduced-motion:reduce){.checkout-panel,.buy-package{animation:none;transition:none}}
+
+
+/* Mobile game cards: give the package catalog the full card width */
+@media (max-width: 700px) {
+  .game-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+  }
+  .game-image {
+    width: 100%;
+    height: clamp(180px, 48vw, 245px);
+    min-height: 0;
+    flex: 0 0 auto;
+  }
+  .game-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    padding: 15px 15px 16px;
+  }
+  .game-info > p {
+    margin-bottom: 12px;
+    font-size: .75rem;
+    line-height: 1.7;
+  }
+  .price-groups {
+    width: 100%;
+    max-height: 390px;
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+  .price-group {
+    border-radius: 12px;
+  }
+  .price-group > summary {
+    min-height: 43px;
+    padding-inline: 13px;
+    font-size: .76rem;
+  }
+  .price-group > summary small {
+    font-size: .65rem;
+  }
+  .price-group .price-list {
+    padding: 4px 10px 7px;
+  }
+  .price-group .price-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 49px;
+    padding: 5px 2px;
+    font-size: .78rem;
+  }
+  .price-row > span {
+    min-width: 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .price-row strong {
+    justify-self: end;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: .82rem;
+    direction: rtl;
+  }
+  .secondary-price {
+    font-size: .65rem;
+  }
+  .buy-package {
+    min-width: 62px;
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: .73rem;
+  }
+  .button-card {
+    min-height: 43px;
+    margin-top: 1px;
+    padding-inline: 14px;
+    font-size: .76rem;
+  }
+}
+@media (max-width: 390px) {
+  .game-info { padding: 13px 11px 14px; }
+  .price-group .price-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 7px;
+    min-height: 47px;
+    font-size: .73rem;
+  }
+  .price-row strong { font-size: .77rem; }
+  .buy-package { min-width: 57px; padding-inline: 8px; }
+}
