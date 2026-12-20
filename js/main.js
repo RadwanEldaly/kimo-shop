@@ -4,7 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (m) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])
+      ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[m])
     );
   const el = (tag, cls, html) => {
     const e = document.createElement(tag);
@@ -57,16 +57,18 @@
     `مرحباً، أريد الاستفسار عن شحن ${g.name} (${g.service}). ممكن أعرف الباقات والأسعار المتاحة؟`;
 
   const artHTML = (g, lazy, altName) => {
-    const l = lazy ? ' loading="lazy"' : "";
+    const l = lazy
+      ? ' loading="lazy" decoding="async"'
+      : ' decoding="async"';
     const name = altName || g.name || g.game || "";
     if (g.banner) {
       return `<img class="banner-img" src="${esc(resolve(g.banner))}" alt="${esc(name)}"${l} width="800" height="450">`;
     }
     if (g.art) {
-      return `<img class="poster-img" src="${esc(resolve(g.art))}" alt="${esc(name)}"${l} width="600" height="855">`;
+      return `<img class="poster-img" src="${esc(resolve(g.art))}" alt="${esc(name)}"${l} width="480" height="680">`;
     }
     if (g.logo) {
-      return `<span class="chip"><img src="${esc(resolve(g.logo))}" alt="شعار ${esc(name)}"${l}></span>`;
+      return `<span class="chip"><img src="${esc(resolve(g.logo))}" alt="شعار ${esc(name)}"${l} width="120" height="48"></span>`;
     }
     return `<span class="wm">${esc(g.wordmark || name)}</span>`;
   };
@@ -112,9 +114,9 @@
       const a = el("a", "tile js-item");
       a.dataset.q = (g.name + " " + g.service + " " + (g.keys || "")).toLowerCase();
       const icon = g.art
-        ? `<img class="thumb" src="${esc(resolve(g.art))}" alt="${esc(g.name)}" loading="lazy" width="48" height="64">`
+        ? `<img class="thumb" src="${esc(resolve(g.art))}" alt="${esc(g.name)}" loading="lazy" decoding="async" width="48" height="64">`
         : g.logo
-          ? `<span class="chip"><img src="${esc(resolve(g.logo))}" alt="شعار ${esc(g.name)}" loading="lazy"></span>`
+          ? `<span class="chip"><img src="${esc(resolve(g.logo))}" alt="شعار ${esc(g.name)}" loading="lazy" decoding="async" width="80" height="40"></span>`
           : `<span class="wm">${esc(g.wordmark || g.name)}</span>`;
       a.innerHTML = `<div class="ti">${icon}</div><b>${esc(g.name)}</b><small>${esc(g.service)}</small><span class="go">اطلب</span>`;
       bindWa(a, asks(g));
@@ -189,11 +191,11 @@
       const d = el("article", "slide");
       let art = "";
       if (s.banner) {
-        art = `<img class="banner-wide" src="${esc(resolve(s.banner))}" alt="${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" width="800" height="450">`;
+        art = `<img class="banner-wide" src="${esc(resolve(s.banner))}" alt="${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"${idx === 0 ? ' fetchpriority="high"' : ""} width="800" height="450">`;
       } else if (s.art) {
-        art = `<img class="poster" src="${esc(resolve(s.art))}" alt="${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" width="600" height="855">`;
+        art = `<img class="poster" src="${esc(resolve(s.art))}" alt="${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"${idx === 0 ? ' fetchpriority="high"' : ""} width="480" height="680">`;
       } else if (s.logo) {
-        art = `<span class="chip"><img src="${esc(resolve(s.logo))}" alt="شعار ${esc(s.game)}" loading="lazy"></span>`;
+        art = `<span class="chip"><img src="${esc(resolve(s.logo))}" alt="شعار ${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"${idx === 0 ? ' fetchpriority="high"' : ""} width="160" height="64"></span>`;
       }
       const headingTag = idx === 0 ? "h1" : "h2";
       d.innerHTML = `<div class="row"><div class="txt"><${headingTag} class="t">${esc(s.title)}</${headingTag}>${s.text ? `<p>${esc(s.text)}</p>` : ""}</div><div class="art">${art}</div></div><div class="meta"><span class="gtag">${esc(s.game)}</span></div>`;
