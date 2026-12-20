@@ -41,7 +41,7 @@ jobs:
             case "$(file --brief --mime-type "$output")" in image/*) ;; *) echo "Invalid image: $output"; exit 1 ;; esac
           }
           fetch_image assets/games/banners/codm-wide.jpg \
-            "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1440%2Ch%3D756%2Cfit%3Dcrop%2Cf%3Djpeg/Yyv3erRLZauyEBPq/codm-banner-2-YbNvkzgorMSPxpV6.jpg" \
+            "https://staticg.sportskeeda.com/editor/2024/04/19670-17133285070277-1920.jpg" \
             "https://assets.games.gg/call_of_duty_mobile_made_more_money_in_a_month_than_warzone_mobile_did_in_a_year_cover682f42117bccc_f9c3e73c0e.jpg"
           fetch_image assets/games/banners/pubg-wide.jpg \
             "https://img.redbull.com/images/c_crop%2Cx_243%2Cy_0%2Ch_1080%2Cw_1620/c_fill%2Cw_1500%2Ch_1000/q_auto%2Cf_auto/redbullcom/2020/7/7/b4zfird9e7fauc3qwvbv/pubg-mobile-livik" \
