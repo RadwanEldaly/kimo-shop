@@ -328,3 +328,26 @@ button { color: inherit; cursor: pointer; }
   .game-info { padding: 9px; }
   .price-label,.price-pending { font-size: .56rem; }
 }
+
+
+/* Owner-provided package pricing */
+.price-groups { display: grid; gap: 7px; margin: 0 0 12px; max-height: 340px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(229,184,119,.35) transparent; }
+.price-group { overflow: hidden; border: 1px solid rgba(229,184,119,.16); border-radius: 10px; background: rgba(255,255,255,.025); }
+.price-group > summary { min-height: 37px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #e9d4b4; cursor: pointer; list-style: none; font-size: .7rem; font-weight: 800; }
+.price-group > summary::-webkit-details-marker { display: none; }
+.price-group > summary::after { content: "+"; color: var(--accent); font-size: 1rem; }
+.price-group[open] > summary::after { content: "−"; }
+.price-group > summary small { color: #8794a1; font-size: .59rem; font-weight: 600; }
+.price-group .price-list { margin: 0; padding: 2px 9px 6px; border: 0; border-top: 1px solid rgba(255,255,255,.055); border-radius: 0; background: transparent; }
+.price-group .price-row { min-height: 31px; }
+.price-row strong { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.secondary-price { color: #9aa8b5; font-size: .62rem; font-weight: 700; }
+.game-card.visual-efootball .visual-art { background: radial-gradient(ellipse at 72% 22%, rgba(92,160,211,.28), transparent 42%), linear-gradient(135deg,#142434,#0a1019 72%); }
+.game-card.visual-efootball .visual-art::before { border-radius: 24px; transform: rotate(28deg); }
+.game-card.visual-efootball .visual-art > span { color: rgba(230,239,247,.9); font-size: 2rem; letter-spacing: .12em; }
+@media (max-width: 680px) {
+  .price-groups { max-height: 290px; }
+  .price-group > summary { min-height: 34px; padding-inline: 8px; font-size: .65rem; }
+  .price-group .price-row { min-height: 29px; font-size: .65rem; }
+  .secondary-price { font-size: .56rem; }
+}

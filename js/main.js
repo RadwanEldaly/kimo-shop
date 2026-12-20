@@ -104,12 +104,20 @@
     if (!packages.length) {
       return `<div class="price-area"><span class="price-label">الباقات والأسعار</span><span class="price-pending">قريبًا</span></div>`;
     }
-    return `<div class="price-list">${packages.map((item) => {
-      const amount = item.price !== undefined && item.price !== null && item.price !== "" 
-        ? `<strong>${esc(item.price)} ${esc(item.currency || C.pricing?.currencyLabel || "ج.م")}</strong>`
-        : `<strong class="price-pending">يُحدد لاحقًا</strong>`;
-      return `<div class="price-row ${item.featured ? "is-featured" : ""}"><span>${esc(item.name || item.amount || "باقة شحن")}</span>${amount}</div>`;
-    }).join("")}</div>`;
+    const groups = packages.reduce((all, item) => {
+      const title = item.group || "الباقات المتاحة";
+      (all[title] ||= []).push(item);
+      return all;
+    }, {});
+    return `<div class="price-groups" aria-label="باقات وأسعار ${esc(game.nameAr || game.name)}">${Object.entries(groups).map(([title, items], index) => `
+      <details class="price-group" ${index === 0 ? "open" : ""}>
+        <summary><span>${esc(title)}</span><small>${items.length} باقات</small></summary>
+        <div class="price-list">${items.map((item) => `
+          <div class="price-row ${item.featured ? "is-featured" : ""}">
+            <span>${esc(item.name || item.amount || "باقة شحن")}</span>
+            <strong>${esc(item.price)} ${esc(item.currency || C.pricing?.currencyLabel || "ج.م")}${item.secondaryPrice ? `<small class="secondary-price">${esc(item.secondaryPrice)}</small>` : ""}</strong>
+          </div>`).join("")}</div>
+      </details>`).join("")}</div>`;
   };
 
   const renderGames = (filter = "") => {
