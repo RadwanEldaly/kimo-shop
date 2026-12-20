@@ -1,325 +1,264 @@
-(function () {
-  const C = window.SITE_CONFIG;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = (s) =>
-    String(s == null ? "" : s).replace(/[&<>"']/g, (m) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])
-    );
-  const el = (tag, cls, html) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
-    return e;
-  };
+(() => {
+  "use strict";
 
-  const waNumber = () => String(C.WHATSAPP_NUMBER || "").replace(/\D/g, "");
-  const waReady = () => waNumber().length >= 10;
-  const waLink = (text) => {
-    if (!waReady()) return null;
-    return "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(text);
-  };
-  const bindWa = (a, text) => {
-    const href = waLink(text);
-    if (href) {
-      a.href = href;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.removeAttribute("aria-disabled");
-      a.classList.remove("is-disabled");
-      a.onclick = null;
-    } else {
-      a.href = "#";
-      a.removeAttribute("target");
-      a.setAttribute("aria-disabled", "true");
-      a.classList.add("is-disabled");
-      a.onclick = (e) => {
-        e.preventDefault();
-        showWaNotice();
-      };
-    }
-    return a;
-  };
-  const showWaNotice = () => {
-    const n = $("#wa-notice");
-    if (!n) return;
-    n.hidden = false;
-    clearTimeout(n._t);
-    n._t = setTimeout(() => {
-      n.hidden = true;
-    }, 4000);
-  };
+  const C = window.SITE_CONFIG || {};
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
 
-  const resolve = (p) =>
-    typeof window.resolveAsset === "function" ? window.resolveAsset(p) : p || "";
+  const number = String(C.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+  const waUrl = (message) => number.length >= 10
+    ? \`https://wa.me/\${number}?text=\${encodeURIComponent(message || "أهلاً KIMO SHOP، محتاج استفسر عن خدمات الشحن.")}\`
+    : "#";
 
-  const asks = (g) =>
-    `مرحباً، أريد الاستفسار عن شحن ${g.name} (${g.service}). ممكن أعرف الباقات والأسعار المتاحة؟`;
-
-  const artHTML = (g, lazy, altName) => {
-    const l = lazy
-      ? ' loading="lazy" decoding="async"'
-      : ' decoding="async"';
-    const name = altName || g.name || g.game || "";
-    if (g.banner) {
-      return `<img class="banner-img" src="${esc(resolve(g.banner))}" alt="${esc(name)}"${l} width="800" height="450">`;
-    }
-    if (g.art) {
-      return `<img class="poster-img" src="${esc(resolve(g.art))}" alt="${esc(name)}"${l} width="480" height="680">`;
-    }
-    if (g.logo) {
-      return `<span class="chip"><img src="${esc(resolve(g.logo))}" alt="شعار ${esc(name)}"${l} width="120" height="48"></span>`;
-    }
-    return `<span class="wm">${esc(g.wordmark || name)}</span>`;
-  };
-
-  const brandLabel = C.storeNameAr
-    ? C.storeName + " — " + C.storeNameAr
-    : C.storeName;
-  $$("[data-store-name]").forEach((e) => (e.textContent = C.storeName));
-  $$("[data-store-name-ar]").forEach((e) => (e.textContent = C.storeNameAr || ""));
-  $$("[data-logo]").forEach((e) => {
-    e.src = resolve(C.logo);
-    e.alt = brandLabel;
-  });
-  $$("[data-logo-sm]").forEach((e) => {
-    e.src = resolve(C.logoSmall || C.logo);
-    e.alt = brandLabel;
+  $$("[data-wa]").forEach((link) => {
+    link.href = waUrl(link.dataset.wa);
+    link.target = "_blank";
+    link.rel = "noopener";
+    if (link.getAttribute("href") === "#") link.setAttribute("aria-disabled", "true");
   });
 
-  const P = C.payments;
-  const cashLocal = C.ETISALAT_CASH_NUMBER || P.etisalatCash.number;
-  const cashEl = $("#cash-number");
-  const footCash = $("#foot-cash");
-  if (cashEl) cashEl.textContent = cashLocal;
-  if (footCash) footCash.textContent = cashLocal;
-  if (P.etisalatCash) P.etisalatCash.number = cashLocal;
-  const insta = $("#insta-btn");
-  const footInsta = $("#foot-insta");
-  if (insta) insta.href = P.instapay.url;
-  if (footInsta) footInsta.href = P.instapay.url;
-  const notice = $("#notice");
-  if (notice) notice.textContent = P.notice;
-  if (!waReady()) {
-    const hint = $("#wa-config-hint");
-    if (hint) hint.hidden = false;
-  }
+  const image = (src, alt, className = "", loading = "lazy") => {
+    if (!src) return "";
+    return \`<img class="\${className}" src="\${esc(src)}" alt="\${esc(alt || "")}" loading="\${loading}" decoding="async">\`;
+  };
 
-  const fab = $("#wa-fab");
-  if (fab) bindWa(fab, fab.dataset.wa || "مرحباً، أريد الاستفسار عن خدمات الشحن.");
+  const logo = (src, alt) => src
+    ? \`<span class="game-logo">\${image(src, alt, "", "lazy")}</span>\`
+    : \`<span class="game-logo game-logo-text">K</span>\`;
 
-  const tiles = $("#tiles");
-  if (tiles && C.games) {
-    C.games.forEach((g) => {
-      const a = el("a", "tile js-item");
-      a.dataset.q = (g.name + " " + g.service + " " + (g.keys || "")).toLowerCase();
-      const icon = g.art
-        ? `<img class="thumb" src="${esc(resolve(g.art))}" alt="${esc(g.name)}" loading="lazy" decoding="async" width="48" height="64">`
-        : g.logo
-          ? `<span class="chip"><img src="${esc(resolve(g.logo))}" alt="شعار ${esc(g.name)}" loading="lazy" decoding="async" width="80" height="40"></span>`
-          : `<span class="wm">${esc(g.wordmark || g.name)}</span>`;
-      a.innerHTML = `<div class="ti">${icon}</div><b>${esc(g.name)}</b><small>${esc(g.service)}</small><span class="go">اطلب</span>`;
-      bindWa(a, asks(g));
-      tiles.append(a);
+  const attachImageFallbacks = (root = document) => {
+    $$("img", root).forEach((img) => {
+      img.addEventListener("error", () => {
+        img.classList.add("image-unavailable");
+        const parent = img.closest(".game-image, .deal-image, .hero-background");
+        if (parent) parent.classList.add("image-fallback");
+        img.remove();
+      }, { once: true });
     });
-  }
+  };
 
-  const deals = $("#deals");
-  const offers = (C.offers || []).filter((o) => o.enabled !== false);
-  if (deals) {
-    if (offers.length) {
-      offers.forEach((o) => {
-        const d = el("article", "deal");
-        const priceBlock = o.price
-          ? `<p class="price">${esc(o.price)}</p>`
-          : `<p class="muted ask-price">اسأل عن السعر الحالي</p>`;
-        d.innerHTML = `<div class="pic">${artHTML(o, true, o.game)}${o.discount ? `<span class="tag">${esc(o.discount)}</span>` : ""}</div><div class="body"><h3>${esc(o.game)}</h3><span class="muted">${esc(o.package || "")}</span>${priceBlock}</div>`;
-        const a = el("a", "btn btn-main", o.price ? "اطلب العرض" : "استفسر الآن");
-        const msg =
-          o.message ||
-          (o.price
-            ? `مرحباً، أريد الاستفادة من العرض: ${o.game} - ${o.package} بسعر ${o.price}.`
-            : `مرحباً، أريد الاستفسار عن ${o.game}${o.package ? " — " + o.package : ""}.`);
-        bindWa(a, msg);
-        $(".body", d).append(a);
-        deals.append(d);
-      });
-    } else {
-      const d = el("div", "deal empty");
-      d.innerHTML = "<p>اسأل عن العروض الحالية وهنرد عليك بالتفاصيل.</p>";
-      const a = el("a", "btn btn-main", "اسأل عن العروض");
-      bindWa(a, "مرحباً، ممكن أعرف العروض الحالية؟");
-      d.append(a);
-      deals.append(d);
+  const updateBrand = () => {
+    $$("[data-store-name]").forEach((node) => node.textContent = C.storeName || "KIMO SHOP");
+    $$("[data-store-name-ar]").forEach((node) => node.textContent = C.storeNameAr || "");
+    $$("[data-logo]").forEach((node) => { node.src = C.logo || "assets/logos/store-logo.webp"; node.alt = C.storeName || "KIMO SHOP"; });
+    $$("[data-logo-small]").forEach((node) => { node.src = C.logoSmall || C.logo || "assets/logos/store-logo-sm.webp"; node.alt = C.storeName || "KIMO SHOP"; });
+  };
+
+  let activeHero = 0;
+  const heroSlides = C.hero || [];
+  const heroDots = $("#heroDots");
+  const heroSlidesNode = $("#heroSlides");
+
+  const renderHero = () => {
+    if (!heroSlidesNode || !heroSlides.length) return;
+    heroSlidesNode.innerHTML = heroSlides.map((slide, index) => \`
+      <div class="hero-background \${index === activeHero ? "is-active" : ""}" aria-hidden="true">
+        \${image(slide.banner, slide.game, "", index === 0 ? "eager" : "lazy")}
+      </div>\`).join("");
+
+    if (heroDots) {
+      heroDots.innerHTML = heroSlides.map((_, index) =>
+        \`<button type="button" aria-label="عرض \${index + 1}" class="\${index === activeHero ? "is-active" : ""}" data-hero-dot="\${index}"></button>\`
+      ).join("");
     }
-  }
+    showHero(activeHero, false);
+    attachImageFallbacks(heroSlidesNode);
+  };
 
-  const dealsPrev = $("#deals-prev");
-  const dealsNext = $("#deals-next");
-  if (dealsPrev && dealsNext && deals && offers.length > 1) {
-    const step = () => {
-      const card = deals.querySelector(".deal");
-      return (card ? card.offsetWidth : 280) + 12;
-    };
-    dealsPrev.addEventListener("click", () => {
-      deals.scrollBy({ left: -step(), behavior: "smooth" });
-    });
-    dealsNext.addEventListener("click", () => {
-      deals.scrollBy({ left: step(), behavior: "smooth" });
-    });
-  }
+  const showHero = (index, animate = true) => {
+    if (!heroSlides.length) return;
+    activeHero = (index + heroSlides.length) % heroSlides.length;
+    const slide = heroSlides[activeHero];
+    $$(".hero-background", heroSlidesNode).forEach((node, i) => node.classList.toggle("is-active", i === activeHero));
+    if ($("#heroEyebrow")) $("#heroEyebrow").textContent = slide.eyebrow || "KIMO SHOP · GAME TOP-UP";
+    if ($("#heroTitle")) $("#heroTitle").textContent = slide.title || "";
+    if ($("#heroText")) $("#heroText").textContent = slide.text || "";
+    if ($("#heroGame")) $("#heroGame").textContent = slide.game || "";
+    if ($("#heroCta")) {
+      $("#heroCta").textContent = slide.cta || "اطلب شحنك";
+      $("#heroCta").href = waUrl(slide.message);
+    }
+    if ($("#heroIndex")) $("#heroIndex").textContent = \`\${String(activeHero + 1).padStart(2, "0")} / \${String(heroSlides.length).padStart(2, "0")}\`;
+    if (heroDots) $$("button", heroDots).forEach((button, i) => button.classList.toggle("is-active", i === activeHero));
+    if (animate && $("#heroContent")) {
+      $("#heroContent").classList.remove("hero-refresh");
+      void $("#heroContent").offsetWidth;
+      $("#heroContent").classList.add("hero-refresh");
+    }
+  };
 
-  const cards = $("#cards");
-  if (cards && C.games) {
-    C.games.forEach((g) => {
-      const c = el("article", "card js-item");
-      c.dataset.q = (g.name + " " + g.service + " " + (g.keys || "")).toLowerCase();
-      const info = g.packages && g.packages.length
-        ? g.packages.map((p) => esc(p.name) + (p.price ? " - " + esc(p.price) : "")).join("، ")
-        : esc(g.short || "");
-      c.innerHTML = `<div class="pic">${artHTML(g, true)}</div><div class="body"><h3>${esc(g.name)}</h3><span class="chipc">${esc(g.service)}</span><p class="short">${info}</p></div>`;
-      const a = el("a", "btn btn-main", "اطلب الشحن");
-      bindWa(a, asks(g));
-      $(".body", c).append(a);
-      cards.append(c);
-    });
-  }
+  $("#heroPrev")?.addEventListener("click", () => showHero(activeHero - 1));
+  $("#heroNext")?.addEventListener("click", () => showHero(activeHero + 1));
+  heroDots?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-hero-dot]");
+    if (button) showHero(Number(button.dataset.heroDot));
+  });
 
-  const track = $("#slides");
-  if (track && C.hero) {
-    C.hero.forEach((s, idx) => {
-      const d = el("article", "slide");
-      let art = "";
-      if (s.banner) {
-        art = `<img class="banner-wide" src="${esc(resolve(s.banner))}" alt="${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"${idx === 0 ? ' fetchpriority="high"' : ""} width="800" height="450">`;
-      } else if (s.art) {
-        art = `<img class="poster" src="${esc(resolve(s.art))}" alt="${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"${idx === 0 ? ' fetchpriority="high"' : ""} width="480" height="680">`;
-      } else if (s.logo) {
-        art = `<span class="chip"><img src="${esc(resolve(s.logo))}" alt="شعار ${esc(s.game)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"${idx === 0 ? ' fetchpriority="high"' : ""} width="160" height="64"></span>`;
-      }
-      const headingTag = idx === 0 ? "h1" : "h2";
-      d.innerHTML = `<div class="row"><div class="txt"><${headingTag} class="t">${esc(s.title)}</${headingTag}>${s.text ? `<p>${esc(s.text)}</p>` : ""}</div><div class="art">${art}</div></div><div class="meta"><span class="gtag">${esc(s.game)}</span></div>`;
-      const a = el("a", "btn btn-main", esc(s.cta || "استفسر الآن"));
-      bindWa(a, s.message || "مرحباً، أريد الاستفسار.");
-      $(".txt", d).append(a);
-      track.append(d);
-    });
-  }
+  const games = C.games || [];
+  const grid = $("#gamesGrid");
+  const renderPriceArea = (game) => {
+    const packages = Array.isArray(game.packages) ? game.packages : [];
+    if (!packages.length) {
+      return \`<div class="price-area"><span class="price-label">الباقات والأسعار</span><span class="price-pending">قريبًا</span></div>\`;
+    }
+    return \`<div class="price-list">\${packages.map((item) => {
+      const amount = item.price !== undefined && item.price !== null && item.price !== "" 
+        ? \`<strong>\${esc(item.price)} \${esc(item.currency || C.pricing?.currencyLabel || "ج.م")}</strong>\`
+        : \`<strong class="price-pending">يُحدد لاحقًا</strong>\`;
+      return \`<div class="price-row \${item.featured ? "is-featured" : ""}"><span>\${esc(item.name || item.amount || "باقة شحن")}</span>\${amount}</div>\`;
+    }).join("")}</div>\`;
+  };
 
-  const dots = $("#dots");
-  if (track && dots) {
-    const slides = $$(".slide", track);
-    slides.forEach((_, i) => {
-      const b = el("button");
-      b.type = "button";
-      b.setAttribute("aria-label", "شريحة " + (i + 1));
-      if (i === 0) b.classList.add("active");
-      b.addEventListener("click", () => {
-        track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+  const renderGames = (filter = "") => {
+    if (!grid) return;
+    const query = filter.trim().toLocaleLowerCase();
+    const visible = games.filter((game) => [game.name, game.nameAr, game.service, game.keywords].join(" ").toLocaleLowerCase().includes(query));
+    grid.innerHTML = visible.map((game, index) => {
+      const visualClass = game.visual ? \`visual-\${esc(game.visual)}\` : "";
+      const art = game.banner
+        ? image(game.banner, game.name, "game-banner", index < 2 ? "eager" : "lazy")
+        : game.visual === "tiktok"
+          ? \`<div class="visual-art tiktok-art"><span class="tiktok-mark">♪</span><span class="tiktok-word">TikTok</span></div>\`
+          : \`<div class="visual-art abstract-art"><span>KIMO<br>GAMES</span></div>\`;
+      return \`
+        <article class="game-card reveal \${visualClass}" data-game-id="\${esc(game.id)}">
+          <div class="game-image">
+            \${art}
+            <div class="game-image-shade"></div>
+            <span class="game-service">\${esc(game.service || "Top-up")}</span>
+            <div class="game-card-brand">\${logo(game.logo, game.name)}<span><strong>\${esc(game.name)}</strong><small>\${esc(game.nameAr || game.description || "")}</small></span></div>
+          </div>
+          <div class="game-info">
+            <p>\${esc(game.description || "")}</p>
+            \${renderPriceArea(game)}
+            <a class="button button-card" href="\${esc(waUrl(game.message))}" target="_blank" rel="noopener">اسأل عن الباقات <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>\`;
+    }).join("");
+
+    if ($("#gameCount")) $("#gameCount").textContent = \`\${String(visible.length).padStart(2, "0")} GAMES\`;
+    if ($("#emptyState")) $("#emptyState").hidden = visible.length > 0;
+    attachImageFallbacks(grid);
+    observeReveal(grid);
+  };
+
+  $("#gameSearch")?.addEventListener("input", (event) => {
+    renderGames(event.target.value);
+    if ($("#clearSearch")) $("#clearSearch").hidden = !event.target.value;
+  });
+  $("#clearSearch")?.addEventListener("click", () => {
+    if ($("#gameSearch")) $("#gameSearch").value = "";
+    $("#clearSearch").hidden = true;
+    renderGames();
+  });
+  $("#searchForm")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    $("#topups")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+      event.preventDefault();
+      $("#gameSearch")?.focus();
+    }
+  });
+
+  const offers = C.offers || [];
+  const dealsTrack = $("#dealsTrack");
+  if (dealsTrack) {
+    dealsTrack.innerHTML = offers.map((offer) => \`
+      <article class="deal-card reveal">
+        <div class="deal-image">
+          \${image(offer.banner, offer.game, "", "lazy")}
+          <span class="deal-overline">KIMO SELECT</span>
+        </div>
+        <div class="deal-info"><span>\${esc(offer.game)}</span><h3>\${esc(offer.title || "شحن اللعبة")}</h3><p>\${esc(offer.description || "اسأل عن الباقة المتاحة")}</p>
+          <a class="button button-card" href="\${esc(waUrl(offer.message))}" target="_blank" rel="noopener">استفسر الآن <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>\`).join("");
+    attachImageFallbacks(dealsTrack);
+  }
+  $("#dealPrev")?.addEventListener("click", () => dealsTrack?.scrollBy({ left: -320, behavior: "smooth" }));
+  $("#dealNext")?.addEventListener("click", () => dealsTrack?.scrollBy({ left: 320, behavior: "smooth" }));
+
+  const cashNumber = C.payments?.etisalatCash?.number || "01151947558";
+  if ($("#cashNumber")) $("#cashNumber").textContent = cashNumber;
+  if ($("#instapayLink")) $("#instapayLink").href = C.payments?.instapay?.url || "#";
+  if ($("#paymentNotice")) $("#paymentNotice").textContent = C.payments?.notice || "";
+  const toast = (message) => {
+    const node = $("#toast");
+    if (!node) return;
+    node.textContent = message;
+    node.classList.add("is-visible");
+    window.clearTimeout(node._timer);
+    node._timer = window.setTimeout(() => node.classList.remove("is-visible"), 2300);
+  };
+  $("#copyCash")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(cashNumber);
+      toast("تم نسخ رقم التحويل");
+    } catch {
+      const input = document.createElement("textarea");
+      input.value = cashNumber;
+      document.body.append(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+      toast("تم نسخ رقم التحويل");
+    }
+  });
+
+  const menuToggle = $("#menuToggle");
+  const mainNav = $("#mainNav");
+  menuToggle?.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") !== "true";
+    menuToggle.setAttribute("aria-expanded", String(open));
+    mainNav?.classList.toggle("is-open", open);
+  });
+  mainNav?.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      mainNav.classList.remove("is-open");
+      menuToggle?.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const progress = $("#scrollProgress");
+  let progressTicking = false;
+  const updateProgress = () => {
+    if (!progress || progressTicking) return;
+    progressTicking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progress.style.width = \`\${percent}%\`;
+      progressTicking = false;
+    });
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const observeReveal = (root = document) => {
+    const nodes = $$(".reveal", root);
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      nodes.forEach((node) => node.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries, io) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
       });
-      dots.append(b);
-    });
-    const sync = () => {
-      const i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
-      $$("#dots button").forEach((b, j) => b.classList.toggle("active", j === i));
-    };
-    let raf;
-    track.addEventListener(
-      "scroll",
-      () => {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(sync);
-      },
-      { passive: true }
-    );
-    const heroPrev = $(".slider > .arrow.prev");
-    const heroNext = $(".slider > .arrow.next");
-    if (heroPrev)
-      heroPrev.addEventListener("click", () =>
-        track.scrollBy({ left: -track.clientWidth, behavior: "smooth" })
-      );
-    if (heroNext)
-      heroNext.addEventListener("click", () =>
-        track.scrollBy({ left: track.clientWidth, behavior: "smooth" })
-      );
-  }
+    }, { rootMargin: "0px 0px -48px 0px", threshold: 0.08 });
+    nodes.forEach((node) => observer.observe(node));
+  };
 
-  $$("[data-wa]").forEach((a) =>
-    bindWa(a, a.dataset.wa || "مرحباً، أريد الاستفسار عن خدمات الشحن.")
-  );
-
-  const q = $("#q");
-  const none = $("#noresult");
-  if (q) {
-    const filter = () => {
-      const v = q.value.trim().toLowerCase();
-      let shown = 0;
-      $$(".js-item").forEach((e) => {
-        const hit = !v || (e.dataset.q || "").includes(v);
-        e.hidden = !hit;
-        if (hit && e.classList.contains("tile")) shown++;
-      });
-      if (none) none.hidden = !v || shown > 0;
-    };
-    q.addEventListener("input", filter);
-  }
-  const form = $("#search-form");
-  if (form)
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const t = $("#topups");
-      if (t) t.scrollIntoView();
-    });
-
-  const burger = $(".burger");
-  const menu = $("#menu");
-  if (burger && menu) {
-    const setMenu = (o) => {
-      burger.setAttribute("aria-expanded", String(o));
-      menu.classList.toggle("open", o);
-      document.body.classList.toggle("menu-open", o);
-    };
-    burger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setMenu(burger.getAttribute("aria-expanded") !== "true");
-    });
-    menu.addEventListener("click", (e) => {
-      if (e.target.closest("a")) setMenu(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setMenu(false);
-    });
-    document.addEventListener("click", (e) => {
-      if (
-        menu.classList.contains("open") &&
-        !menu.contains(e.target) &&
-        !burger.contains(e.target)
-      )
-        setMenu(false);
-    });
-  }
-
-  const msg = $("#copy-toast");
-  const copyBtn = $("#copy-btn");
-  if (copyBtn)
-    copyBtn.addEventListener("click", async () => {
-      const n = (P && P.etisalatCash && P.etisalatCash.number) || cashLocal;
-      try {
-        await navigator.clipboard.writeText(n);
-      } catch (_) {
-        const t = el("textarea");
-        t.value = n;
-        document.body.append(t);
-        t.select();
-        try {
-          document.execCommand("copy");
-        } catch (e) {}
-        t.remove();
-      }
-      if (msg) {
-        msg.textContent = "تم نسخ الرقم";
-        clearTimeout(msg._t);
-        msg._t = setTimeout(() => (msg.textContent = ""), 2500);
-      }
-    });
+  updateBrand();
+  renderHero();
+  renderGames();
+  $("#year").textContent = new Date().getFullYear();
+  observeReveal();
 })();
