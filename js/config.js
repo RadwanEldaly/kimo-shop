@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
       title: "اشحن لعبتك. وارجع للماتش.",
       text: "اختار لعبتك، ابعت طلبك على واتساب، وتابع معانا من غير خطوات معقدة.",
       game: "Call of Duty Mobile",
-      banner: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1440%2Ch%3D756%2Cfit%3Dcrop%2Cf%3Djpeg/Yyv3erRLZauyEBPq/codm-banner-2-YbNvkzgorMSPxpV6.jpg",
+      banner: "assets/games/banners/codm-wide.jpg",
       logo: "assets/logos/store-logo-sm.webp",
       cta: "اطلب شحنك",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن شحن Call of Duty Mobile (CP)."
@@ -40,7 +40,7 @@ window.SITE_CONFIG = {
       title: "جهّز الـ loadout قبل النزول.",
       text: "شحن PUBG Mobile UC — اسأل عن الباقات المتاحة والسعر الحالي.",
       game: "PUBG Mobile",
-      banner: "https://img.redbull.com/images/c_crop%2Cx_243%2Cy_0%2Ch_1080%2Cw_1620/c_fill%2Cw_1500%2Ch_1000/q_auto%2Cf_auto/redbullcom/2020/7/7/b4zfird9e7fauc3qwvbv/pubg-mobile-livik",
+      banner: "assets/games/banners/pubg-wide.jpg",
       logo: "assets/logos/pubg-logo.webp",
       cta: "اطلب UC",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن شحن PUBG Mobile UC."
@@ -50,7 +50,7 @@ window.SITE_CONFIG = {
       title: "اللعبة جاهزة. ناقصك الشحن.",
       text: "شحن Free Fire Diamonds — ابعتلنا واستفسر عن المتاح.",
       game: "Free Fire",
-      banner: "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg",
+      banner: "assets/games/banners/freefire-wide.jpg",
       logo: "assets/logos/freefire-logo.webp",
       cta: "اطلب Diamonds",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن شحن Free Fire Diamonds."
@@ -60,7 +60,7 @@ window.SITE_CONFIG = {
       title: "خلّي تشكيلتك أقوى.",
       text: "استفسر عن خدمات EA SPORTS FC والباقات المتاحة.",
       game: "EA SPORTS FC",
-      banner: "https://gdm-universal-media.b-cdn.net/realsport-production/b4d5eb3e-fc-26-world-cup-mode.webp?height=840&width=1600",
+      banner: "assets/games/banners/eafc-wide.webp",
       logo: "assets/logos/eafc-logo.webp",
       cta: "استفسر عن EA FC",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن خدمات EA SPORTS FC."
@@ -73,7 +73,7 @@ window.SITE_CONFIG = {
       nameAr: "كول أوف ديوتي موبايل",
       service: "CP",
       description: "اشحن نقاط CP وارجع للمنافسة.",
-      banner: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1440%2Ch%3D756%2Cfit%3Dcrop%2Cf%3Djpeg/Yyv3erRLZauyEBPq/codm-banner-2-YbNvkzgorMSPxpV6.jpg",
+      banner: "assets/games/banners/codm-wide.jpg",
       logo: null,
       keywords: "codm call of duty كول اوف ديوتي كود cp",
       packages: [],
@@ -85,7 +85,7 @@ window.SITE_CONFIG = {
       nameAr: "ببجي موبايل",
       service: "UC",
       description: "شحن UC لباقات PUBG Mobile.",
-      banner: "https://img.redbull.com/images/c_crop%2Cx_243%2Cy_0%2Ch_1080%2Cw_1620/c_fill%2Cw_1500%2Ch_1000/q_auto%2Cf_auto/redbullcom/2020/7/7/b4zfird9e7fauc3qwvbv/pubg-mobile-livik",
+      banner: "assets/games/banners/pubg-wide.jpg",
       logo: "assets/logos/pubg-logo.webp",
       keywords: "pubg ببجي uc",
       packages: [],
@@ -97,7 +97,7 @@ window.SITE_CONFIG = {
       nameAr: "فري فاير",
       service: "Diamonds",
       description: "شحن Diamonds لخدمات Free Fire.",
-      banner: "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg",
+      banner: "assets/games/banners/freefire-wide.jpg",
       logo: "assets/logos/freefire-logo.webp",
       keywords: "free fire freefire فري فاير diamonds دايموندز",
       packages: [],
@@ -109,7 +109,7 @@ window.SITE_CONFIG = {
       nameAr: "إي إيه سبورتس إف سي",
       service: "Points / Coins",
       description: "خدمات ونقاط EA SPORTS FC.",
-      banner: "https://gdm-universal-media.b-cdn.net/realsport-production/b4d5eb3e-fc-26-world-cup-mode.webp?height=840&width=1600",
+      banner: "assets/games/banners/eafc-wide.webp",
       logo: "assets/logos/eafc-logo.webp",
       keywords: "ea fc fifa فيفا coins points",
       packages: [],
@@ -147,28 +147,28 @@ window.SITE_CONFIG = {
       game: "Call of Duty Mobile",
       title: "شحن CP",
       description: "اسأل عن الباقات المتاحة",
-      banner: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1440%2Ch%3D756%2Cfit%3Dcrop%2Cf%3Djpeg/Yyv3erRLZauyEBPq/codm-banner-2-YbNvkzgorMSPxpV6.jpg",
+      banner: "assets/games/banners/codm-wide.jpg",
       message: "أهلاً KIMO SHOP، ممكن أعرف باقات شحن Call of Duty Mobile؟"
     },
     {
       game: "PUBG Mobile",
       title: "شحن UC",
       description: "اسأل عن الأسعار الحالية",
-      banner: "https://img.redbull.com/images/c_crop%2Cx_243%2Cy_0%2Ch_1080%2Cw_1620/c_fill%2Cw_1500%2Ch_1000/q_auto%2Cf_auto/redbullcom/2020/7/7/b4zfird9e7fauc3qwvbv/pubg-mobile-livik",
+      banner: "assets/games/banners/pubg-wide.jpg",
       message: "أهلاً KIMO SHOP، ممكن أعرف باقات PUBG Mobile UC؟"
     },
     {
       game: "Free Fire",
       title: "شحن Diamonds",
       description: "اسأل عن الباقات المتاحة",
-      banner: "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg",
+      banner: "assets/games/banners/freefire-wide.jpg",
       message: "أهلاً KIMO SHOP، ممكن أعرف باقات Free Fire Diamonds؟"
     },
     {
       game: "EA SPORTS FC",
       title: "خدمات EA FC",
       description: "اسأل عن المتاح",
-      banner: "https://gdm-universal-media.b-cdn.net/realsport-production/b4d5eb3e-fc-26-world-cup-mode.webp?height=840&width=1600",
+      banner: "assets/games/banners/eafc-wide.webp",
       message: "أهلاً KIMO SHOP، ممكن أعرف خدمات EA SPORTS FC؟"
     }
   ],

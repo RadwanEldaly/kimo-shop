@@ -145,15 +145,16 @@
     observeReveal(grid);
   };
 
-  $("#gameSearch")?.addEventListener("input", (event) => {
-    renderGames(event.target.value);
-    if ($("#clearSearch")) $("#clearSearch").hidden = !event.target.value;
-  });
-  $("#clearSearch")?.addEventListener("click", () => {
-    if ($("#gameSearch")) $("#gameSearch").value = "";
-    $("#clearSearch").hidden = true;
-    renderGames();
-  });
+  const syncCatalogSearch = (value) => {
+    const query = String(value || "");
+    if ($("#gameSearch")) $("#gameSearch").value = query;
+    if ($("#catalogSearch")) $("#catalogSearch").value = query;
+    if ($("#clearSearch")) $("#clearSearch").hidden = !query;
+    renderGames(query);
+  };
+  $("#gameSearch")?.addEventListener("input", (event) => syncCatalogSearch(event.target.value));
+  $("#catalogSearch")?.addEventListener("input", (event) => syncCatalogSearch(event.target.value));
+  $("#clearSearch")?.addEventListener("click", () => syncCatalogSearch(""));
   $("#searchForm")?.addEventListener("submit", (event) => {
     event.preventDefault();
     $("#topups")?.scrollIntoView({ behavior: "smooth", block: "start" });

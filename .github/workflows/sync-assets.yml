@@ -1,4 +1,4 @@
-name: Extract KIMO SHOP image assets
+name: Sync KIMO SHOP image assets
 
 on:
   push:
@@ -12,27 +12,50 @@ permissions:
   contents: write
 
 jobs:
-  extract-assets:
+  sync-assets:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Extract only the approved assets directory
+      - name: Extract original customer-provided assets
         run: |
+          set -euo pipefail
           test -f kimo-shop-deploy.zip
           unzip -oq kimo-shop-deploy.zip "assets/*" -d .
-          test -d assets
-          find assets -type f -print
 
-      - name: Commit image assets
+      - name: Download wide game artwork
         run: |
+          set -euo pipefail
+          mkdir -p assets/games/banners
+          UA="Mozilla/5.0 (compatible; KIMO-SHOP-AssetSync/1.0)"
+          curl -fLsS --retry 3 -A "$UA" \
+            "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1440%2Ch%3D756%2Cfit%3Dcrop%2Cf%3Djpeg/Yyv3erRLZauyEBPq/codm-banner-2-YbNvkzgorMSPxpV6.jpg" \
+            -o assets/games/banners/codm-wide.jpg
+          curl -fLsS --retry 3 -A "$UA" \
+            "https://img.redbull.com/images/c_crop%2Cx_243%2Cy_0%2Ch_1080%2Cw_1620/c_fill%2Cw_1500%2Ch_1000/q_auto%2Cf_auto/redbullcom/2020/7/7/b4zfird9e7fauc3qwvbv/pubg-mobile-livik" \
+            -o assets/games/banners/pubg-wide.jpg
+          curl -fLsS --retry 3 -A "$UA" \
+            "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg" \
+            -o assets/games/banners/freefire-wide.jpg
+          curl -fLsS --retry 3 -A "$UA" \
+            "https://gdm-universal-media.b-cdn.net/realsport-production/b4d5eb3e-fc-26-world-cup-mode.webp?height=840&width=1600" \
+            -o assets/games/banners/eafc-wide.webp
+          for image in assets/games/banners/*; do
+            test -s "$image"
+            case "$(file --brief --mime-type "$image")" in image/*) ;; *) echo "Invalid image: $image"; exit 1 ;; esac
+          done
+          file assets/games/banners/*
+
+      - name: Commit synchronized assets
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/
           if git diff --cached --quiet; then
             echo "Assets already synchronized."
           else
-            git commit -m "Add KIMO SHOP image assets"
+            git commit -m "Add wide game artwork for KIMO SHOP"
             git push
           fi
