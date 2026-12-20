@@ -4,7 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (m) =>
-      ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[m])
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])
     );
   const el = (tag, cls, html) => {
     const e = document.createElement(tag);
