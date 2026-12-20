@@ -359,3 +359,300 @@ h2 { margin: 0; font-size: 1.1rem; font-weight: 800; display: flex; align-items:
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* =========================================================
+   KIMO SHOP — cinematic ambient background + glass surfaces
+   Keeps the existing structure while restoring the approved
+   purple dreamscape / translucent glass visual direction.
+   ========================================================= */
+:root {
+  --bg: #0b0917;
+  --s1: rgba(32, 24, 54, 0.56);
+  --s2: rgba(48, 35, 76, 0.62);
+  --line: rgba(255, 255, 255, 0.16);
+  --text: #fbf9ff;
+  --muted: #c5bdd9;
+  --pri: #ad8cff;
+  --pri2: #7049cf;
+  --acc: #f5c58f;
+  --hot: #ff829d;
+  --radius: 18px;
+}
+
+html {
+  background: #0b0917;
+  scroll-padding-top: 86px;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(72, 42, 118, 0.2), transparent 58%),
+    #0b0917;
+  color: var(--text);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 34% at 8% 8%, rgba(125, 81, 190, 0.58), transparent 72%),
+    radial-gradient(ellipse 36% 34% at 88% 15%, rgba(207, 126, 132, 0.3), transparent 72%),
+    radial-gradient(ellipse 48% 38% at 55% 58%, rgba(80, 74, 160, 0.34), transparent 74%),
+    radial-gradient(ellipse 34% 28% at 12% 88%, rgba(193, 128, 103, 0.2), transparent 72%),
+    linear-gradient(145deg, #17102b 0%, #0b0a18 48%, #171026 100%);
+  filter: saturate(112%);
+  transform: translateZ(0);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image:
+    radial-gradient(rgba(255,255,255,.16) 0.65px, transparent 0.8px),
+    linear-gradient(115deg, transparent 0%, rgba(255,255,255,.025) 48%, transparent 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.nav,
+.search,
+.menu,
+.slide,
+.tile,
+.deal,
+.card,
+.pay-card,
+.pill,
+.toast,
+.wa-notice {
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 18px 48px rgba(4, 3, 14, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nav {
+  background: rgba(17, 13, 32, 0.62);
+  border-bottom-color: rgba(255,255,255,.13);
+}
+
+.search,
+.menu {
+  background: rgba(35, 27, 58, 0.62);
+}
+
+.search input {
+  color: var(--text);
+}
+
+.search input::placeholder {
+  color: rgba(232, 224, 247, 0.62);
+}
+
+.menu {
+  border: 1px solid rgba(255,255,255,.14);
+  border-top: 0;
+}
+
+.menu a {
+  color: #f4efff;
+  border-color: rgba(255,255,255,.09);
+}
+
+.slider {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 22px;
+  box-shadow: 0 26px 70px rgba(3, 2, 12, .36);
+}
+
+.slides {
+  border-radius: inherit;
+}
+
+.slide {
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(191, 132, 255, .28), transparent 45%),
+    radial-gradient(ellipse at 8% 95%, rgba(240, 174, 135, .18), transparent 42%),
+    linear-gradient(118deg, rgba(31, 20, 59, .88), rgba(74, 48, 112, .58) 58%, rgba(26, 18, 48, .76));
+}
+
+.slide .txt {
+  color: #fff;
+}
+
+.slide p {
+  color: rgba(246, 239, 255, .82);
+}
+
+.poster,
+.poster-img,
+.banner-wide,
+.banner-img {
+  filter: drop-shadow(0 18px 26px rgba(0,0,0,.28));
+}
+
+.tile,
+.deal,
+.card,
+.pay-card {
+  background: rgba(35, 27, 57, 0.54);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 18px;
+}
+
+.tile {
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.tile:hover,
+.card:hover,
+.deal:hover {
+  transform: translateY(-3px);
+  border-color: rgba(208, 184, 255, .42);
+  background: rgba(53, 39, 82, .62);
+}
+
+.deal .pic,
+.card .pic,
+.pic {
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(159, 116, 229, .22), transparent 72%),
+    rgba(15, 12, 28, .44);
+}
+
+.deal .body,
+.card .body {
+  background: transparent;
+}
+
+.chipc,
+.gtag,
+.pill {
+  background: rgba(175, 140, 255, .15);
+  border: 1px solid rgba(211, 190, 255, .2);
+  color: #e7d9ff;
+}
+
+.ico {
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.08) !important;
+  color: #f4d7ff;
+}
+
+.ico svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-main {
+  background: linear-gradient(135deg, #9871ec 0%, #7049cf 62%, #9a64bb 100%);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 9px 24px rgba(104, 70, 187, .28), inset 0 1px rgba(255,255,255,.18);
+}
+
+.btn-main:hover {
+  filter: brightness(1.08);
+}
+
+.pay-card {
+  background: rgba(37, 28, 59, .62);
+}
+
+.num {
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(180, 143, 255, .18);
+}
+
+.foot {
+  border-top-color: rgba(255,255,255,.12);
+  background: rgba(10, 8, 20, .16);
+}
+
+.wa-fab {
+  box-shadow: 0 10px 28px rgba(37,211,102,.3), 0 0 0 7px rgba(37,211,102,.08);
+}
+
+.toast,
+.wa-notice {
+  background: rgba(35, 25, 57, .9);
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #d9c3ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .wrap {
+    width: min(1120px, 100% - 24px);
+  }
+
+  .bar {
+    gap: 8px;
+  }
+
+  .slide {
+    min-height: 285px;
+    padding: 22px 16px 18px;
+  }
+
+  .row {
+    gap: 16px;
+  }
+
+  .poster-img {
+    max-height: 150px;
+  }
+
+  .tile {
+    min-height: 132px;
+    padding: 13px 11px;
+  }
+
+  .deal {
+    flex-basis: min(82%, 320px);
+  }
+
+  .pay-card {
+    padding: 17px;
+  }
+
+  .wa-fab {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    inset-inline-start: 16px;
+  }
+
+  .foot {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .card,
+  .deal {
+    transition: none !important;
+  }
+}
