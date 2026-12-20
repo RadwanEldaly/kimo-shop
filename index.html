@@ -55,6 +55,7 @@
   </header>
 
   <main id="main">
+    <!-- Hero -->
     <section class="hero">
       <div class="wrap">
         <div class="slider" aria-roledescription="carousel" aria-label="عروض ترويجية">
@@ -66,6 +67,7 @@
       </div>
     </section>
 
+    <!-- Top Ups -->
     <section class="sec" id="topups">
       <div class="wrap">
         <div class="sh">
@@ -77,6 +79,7 @@
       </div>
     </section>
 
+    <!-- Hot Deals -->
     <section class="sec" id="deals-sec">
       <div class="wrap">
         <div class="sh">
@@ -92,6 +95,7 @@
       </div>
     </section>
 
+    <!-- Featured Services -->
     <section class="sec" id="services">
       <div class="wrap">
         <div class="sh">
@@ -101,6 +105,7 @@
       </div>
     </section>
 
+    <!-- Payment Methods -->
     <section class="sec" id="pay">
       <div class="wrap">
         <div class="sh">
@@ -111,45 +116,33 @@
             <h3>اتصالات كاش</h3>
             <p class="muted">حوّل على الرقم التالي ثم أرسل صورة التحويل</p>
             <p class="num" id="cash-number" dir="ltr">01151947558</p>
-            <button type="button" class="btn btn-main btn-sm" id="copy-btn">نسخ الرقم</button>
-            <p class="toast" id="copy-toast" aria-live="polite"></p>
+            <button class="btn btn-main btn-sm" type="button" id="copy-btn">نسخ الرقم</button>
+            <p class="toast" id="copy-msg" aria-live="polite"></p>
           </article>
           <article class="pcard">
             <h3>InstaPay</h3>
             <p class="muted">ادفع مباشرة عبر الرابط الرسمي</p>
-            <a class="btn btn-main btn-sm" id="insta-btn" href="#" target="_blank" rel="noopener">فتح InstaPay</a>
+            <a class="btn btn-main btn-sm" id="insta-btn" href="https://ipn.eg/S/kamalsayed2011/instapay/8kDLCx" target="_blank" rel="noopener">فتح InstaPay</a>
           </article>
         </div>
-        <p class="notice" id="notice"></p>
-      </div>
-    </section>
-
-    <section class="sec" id="contact">
-      <div class="wrap">
-        <div class="ask">
-          <h2>جاهز للشحن؟</h2>
-          <p class="muted">تواصل معنا على واتساب واسأل عن الباقة والسعر الحالي قبل التحويل.</p>
-          <div class="actions">
-            <a class="btn btn-main" data-wa="مرحباً، أريد الاستفسار عن خدمات الشحن المتاحة.">تواصل واتساب</a>
-            <a class="btn btn-line" href="#pay">طرق الدفع</a>
-          </div>
-        </div>
+        <p class="notice" id="notice">يرجى إرسال صورة التحويل + آخر أربعة أرقام من الرقم اللي هتبعت منه.</p>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
+  <footer class="foot" id="contact">
     <div class="wrap foot-in">
       <div>
         <div class="foot-brand">
           <img data-logo src="assets/logos/store-logo.webp" alt="" width="48" height="48">
           <div>
             <strong data-store-name>KIMO SHOP</strong>
-            <p class="muted" data-store-name-ar>شحن ألعاب</p>
+            <div data-store-name-ar class="brand-sub muted">شحن ألعاب</div>
           </div>
         </div>
-        <p class="muted">شحن ألعاب رقمي — استفسر عن الباقات عبر واتساب.</p>
-        <a class="btn btn-main btn-sm" data-wa="مرحباً، أريد الاستفسار عن خدمات الشحن.">واتساب</a>
+        <p class="muted">شحن ألعاب رقمي — استفسر عن الباقات عبر KIMO SHOP.</p>
+        <a class="btn btn-main btn-sm" data-wa="مرحباً، أريد الاستفسار عن خدمات الشحن.">تواصل عبر واتساب</a>
+        <p class="muted" id="wa-config-hint" hidden style="margin-top:10px;font-size:.85rem">رقم واتساب الطلبات غير مُعدّ بعد. عدّل <code>WHATSAPP_NUMBER</code> في <code>js/config.js</code>.</p>
       </div>
       <nav aria-label="روابط سريعة">
         <strong>روابط</strong>
@@ -157,7 +150,6 @@
         <a href="#deals-sec">العروض</a>
         <a href="#services">الخدمات</a>
         <a href="#pay">الدفع</a>
-        <a href="#contact">تواصل</a>
       </nav>
       <div>
         <strong>الدفع والتواصل</strong>
