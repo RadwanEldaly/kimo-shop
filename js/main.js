@@ -116,6 +116,7 @@
           <div class="price-row ${item.featured ? "is-featured" : ""}">
             <span>${esc(item.name || item.amount || "باقة شحن")}</span>
             <strong>${esc(item.price)} ${esc(item.currency || C.pricing?.currencyLabel || "ج.م")}${item.secondaryPrice ? `<small class="secondary-price">${esc(item.secondaryPrice)}</small>` : ""}</strong>
+            <button type="button" class="buy-package" data-buy-game="${esc(game.id)}" data-buy-package="${esc(item.id)}">اشحن</button>
           </div>`).join("")}</div>
       </details>`).join("")}</div>`;
   };
@@ -152,6 +153,82 @@
     attachImageFallbacks(grid);
     observeReveal(grid);
   };
+
+  const checkout = $("#checkoutModal");
+  const checkoutForm = $("#checkoutForm");
+  let selectedPackage = null;
+  const makeOrderId = () => {
+    const stamp = new Date();
+    const date = [stamp.getFullYear(), String(stamp.getMonth()+1).padStart(2,"0"), String(stamp.getDate()).padStart(2,"0")].join("");
+    const suffix = Math.random().toString(36).slice(2,7).toUpperCase();
+    return `KIMO-${date}-${suffix}`;
+  };
+  const closeCheckout = () => {
+    checkout?.classList.remove("is-open");
+    checkout?.setAttribute("aria-hidden","true");
+    document.body.classList.remove("checkout-open");
+  };
+  const openCheckout = (gameId, packageId) => {
+    const game = games.find((entry)=>entry.id===gameId);
+    const item = game?.packages?.find((entry)=>String(entry.id)===String(packageId));
+    if(!game || !item || !checkout) return;
+    selectedPackage = {game,item,orderId:makeOrderId()};
+    $("#checkoutGame").textContent = game.nameAr || game.name;
+    $("#checkoutPackage").textContent = item.name || item.amount;
+    $("#checkoutPrice").textContent = `${item.price} ${item.currency || "ج"}${item.secondaryPrice ? " ("+item.secondaryPrice+")" : ""}`;
+    $("#checkoutOrderId").textContent = selectedPackage.orderId;
+    $("#checkoutCashNumber").textContent = C.payments?.etisalatCash?.number || "01151947558";
+    $("#checkoutInstapay").href = C.payments?.instapay?.url || "#";
+    $("#checkoutError").textContent = "";
+    checkout.classList.add("is-open");
+    checkout.setAttribute("aria-hidden","false");
+    document.body.classList.add("checkout-open");
+    $("#checkoutName")?.focus();
+  };
+  grid?.addEventListener("click",(event)=>{
+    const button=event.target.closest("[data-buy-game]");
+    if(button) openCheckout(button.dataset.buyGame,button.dataset.buyPackage);
+  });
+  $("#checkoutClose")?.addEventListener("click",closeCheckout);
+  $("#checkoutBackdrop")?.addEventListener("click",closeCheckout);
+  document.addEventListener("keydown",(event)=>{if(event.key==="Escape") closeCheckout();});
+  $("#checkoutCopyCash")?.addEventListener("click",async()=>{
+    const value=C.payments?.etisalatCash?.number || "01151947558";
+    try { await navigator.clipboard.writeText(value); showToast("تم نسخ رقم اتصالات كاش"); }
+    catch { showToast("رقم التحويل: "+value); }
+  });
+  checkoutForm?.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    if(!selectedPackage) return;
+    const playerId=$("#checkoutPlayerId").value.trim();
+    const customerName=$("#checkoutName").value.trim();
+    const payment=$("#checkoutPayment").value;
+    if(!playerId){$("#checkoutError").textContent="اكتب ID اللاعب قبل المتابعة.";$("#checkoutPlayerId").focus();return;}
+    const {game,item,orderId}=selectedPackage;
+    const amount=`${item.price} ${item.currency || "جنيه"}`;
+    const method=payment==="instapay"?"InstaPay":"اتصالات كاش";
+    const instructions=payment==="instapay"
+      ? `رابط الدفع: ${C.payments?.instapay?.url || ""}`
+      : `حوّل إلى رقم اتصالات كاش: ${C.payments?.etisalatCash?.number || "01151947558"}`;
+    const message=[
+      "طلب شحن جديد — KIMO SHOP",
+      `رقم الطلب: ${orderId}`,
+      `اللعبة: ${game.nameAr || game.name}`,
+      `الباقة: ${item.name || item.amount}`,
+      `المبلغ: ${amount}`,
+      `اسم العميل: ${customerName || "غير محدد"}`,
+      `Player ID: ${playerId}`,
+      `طريقة الدفع: ${method}`,
+      instructions,
+      "",
+      "بعد التحويل سأرسل رقم العملية وصورة الإيصال هنا. أرجو تأكيد استلام الدفع قبل تنفيذ الشحن."
+    ].join("\\n");
+    const url=waUrl(message);
+    if(url==="#"){ $("#checkoutError").textContent="رقم واتساب المتجر غير مضبوط.";return; }
+    window.open(url,"_blank","noopener");
+    showToast("تم تجهيز طلبك. أرسل رسالة واتساب لإكماله.");
+    closeCheckout();
+  });
 
   const syncCatalogSearch = (value) => {
     const query = String(value || "");
