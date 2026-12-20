@@ -10,7 +10,7 @@
 
   const number = String(C.WHATSAPP_NUMBER || "").replace(/\D/g, "");
   const waUrl = (message) => number.length >= 10
-    ? \`https://wa.me/\${number}?text=\${encodeURIComponent(message || "أهلاً KIMO SHOP، محتاج استفسر عن خدمات الشحن.")}\`
+    ? `https://wa.me/${number}?text=${encodeURIComponent(message || "أهلاً KIMO SHOP، محتاج استفسر عن خدمات الشحن.")}`
     : "#";
 
   $$("[data-wa]").forEach((link) => {
@@ -22,12 +22,12 @@
 
   const image = (src, alt, className = "", loading = "lazy") => {
     if (!src) return "";
-    return \`<img class="\${className}" src="\${esc(src)}" alt="\${esc(alt || "")}" loading="\${loading}" decoding="async">\`;
+    return `<img class="${className}" src="${esc(src)}" alt="${esc(alt || "")}" loading="${loading}" decoding="async">`;
   };
 
   const logo = (src, alt) => src
-    ? \`<span class="game-logo">\${image(src, alt, "", "lazy")}</span>\`
-    : \`<span class="game-logo game-logo-text">K</span>\`;
+    ? `<span class="game-logo">${image(src, alt, "", "lazy")}</span>`
+    : `<span class="game-logo game-logo-text">K</span>`;
 
   const attachImageFallbacks = (root = document) => {
     $$("img", root).forEach((img) => {
@@ -54,14 +54,14 @@
 
   const renderHero = () => {
     if (!heroSlidesNode || !heroSlides.length) return;
-    heroSlidesNode.innerHTML = heroSlides.map((slide, index) => \`
-      <div class="hero-background \${index === activeHero ? "is-active" : ""}" aria-hidden="true">
-        \${image(slide.banner, slide.game, "", index === 0 ? "eager" : "lazy")}
-      </div>\`).join("");
+    heroSlidesNode.innerHTML = heroSlides.map((slide, index) => `
+      <div class="hero-background ${index === activeHero ? "is-active" : ""}" aria-hidden="true">
+        ${image(slide.banner, slide.game, "", index === 0 ? "eager" : "lazy")}
+      </div>`).join("");
 
     if (heroDots) {
       heroDots.innerHTML = heroSlides.map((_, index) =>
-        \`<button type="button" aria-label="عرض \${index + 1}" class="\${index === activeHero ? "is-active" : ""}" data-hero-dot="\${index}"></button>\`
+        `<button type="button" aria-label="عرض ${index + 1}" class="${index === activeHero ? "is-active" : ""}" data-hero-dot="${index}"></button>`
       ).join("");
     }
     showHero(activeHero, false);
@@ -81,7 +81,7 @@
       $("#heroCta").textContent = slide.cta || "اطلب شحنك";
       $("#heroCta").href = waUrl(slide.message);
     }
-    if ($("#heroIndex")) $("#heroIndex").textContent = \`\${String(activeHero + 1).padStart(2, "0")} / \${String(heroSlides.length).padStart(2, "0")}\`;
+    if ($("#heroIndex")) $("#heroIndex").textContent = `${String(activeHero + 1).padStart(2, "0")} / ${String(heroSlides.length).padStart(2, "0")}`;
     if (heroDots) $$("button", heroDots).forEach((button, i) => button.classList.toggle("is-active", i === activeHero));
     if (animate && $("#heroContent")) {
       $("#heroContent").classList.remove("hero-refresh");
@@ -102,14 +102,14 @@
   const renderPriceArea = (game) => {
     const packages = Array.isArray(game.packages) ? game.packages : [];
     if (!packages.length) {
-      return \`<div class="price-area"><span class="price-label">الباقات والأسعار</span><span class="price-pending">قريبًا</span></div>\`;
+      return `<div class="price-area"><span class="price-label">الباقات والأسعار</span><span class="price-pending">قريبًا</span></div>`;
     }
-    return \`<div class="price-list">\${packages.map((item) => {
+    return `<div class="price-list">${packages.map((item) => {
       const amount = item.price !== undefined && item.price !== null && item.price !== "" 
-        ? \`<strong>\${esc(item.price)} \${esc(item.currency || C.pricing?.currencyLabel || "ج.م")}</strong>\`
-        : \`<strong class="price-pending">يُحدد لاحقًا</strong>\`;
-      return \`<div class="price-row \${item.featured ? "is-featured" : ""}"><span>\${esc(item.name || item.amount || "باقة شحن")}</span>\${amount}</div>\`;
-    }).join("")}</div>\`;
+        ? `<strong>${esc(item.price)} ${esc(item.currency || C.pricing?.currencyLabel || "ج.م")}</strong>`
+        : `<strong class="price-pending">يُحدد لاحقًا</strong>`;
+      return `<div class="price-row ${item.featured ? "is-featured" : ""}"><span>${esc(item.name || item.amount || "باقة شحن")}</span>${amount}</div>`;
+    }).join("")}</div>`;
   };
 
   const renderGames = (filter = "") => {
@@ -117,29 +117,29 @@
     const query = filter.trim().toLocaleLowerCase();
     const visible = games.filter((game) => [game.name, game.nameAr, game.service, game.keywords].join(" ").toLocaleLowerCase().includes(query));
     grid.innerHTML = visible.map((game, index) => {
-      const visualClass = game.visual ? \`visual-\${esc(game.visual)}\` : "";
+      const visualClass = game.visual ? `visual-${esc(game.visual)}` : "";
       const art = game.banner
         ? image(game.banner, game.name, "game-banner", index < 2 ? "eager" : "lazy")
         : game.visual === "tiktok"
-          ? \`<div class="visual-art tiktok-art"><span class="tiktok-mark">♪</span><span class="tiktok-word">TikTok</span></div>\`
-          : \`<div class="visual-art abstract-art"><span>KIMO<br>GAMES</span></div>\`;
-      return \`
-        <article class="game-card reveal \${visualClass}" data-game-id="\${esc(game.id)}">
+          ? `<div class="visual-art tiktok-art"><span class="tiktok-mark">♪</span><span class="tiktok-word">TikTok</span></div>`
+          : `<div class="visual-art abstract-art"><span>KIMO<br>GAMES</span></div>`;
+      return `
+        <article class="game-card reveal ${visualClass}" data-game-id="${esc(game.id)}">
           <div class="game-image">
-            \${art}
+            ${art}
             <div class="game-image-shade"></div>
-            <span class="game-service">\${esc(game.service || "Top-up")}</span>
-            <div class="game-card-brand">\${logo(game.logo, game.name)}<span><strong>\${esc(game.name)}</strong><small>\${esc(game.nameAr || game.description || "")}</small></span></div>
+            <span class="game-service">${esc(game.service || "Top-up")}</span>
+            <div class="game-card-brand">${logo(game.logo, game.name)}<span><strong>${esc(game.name)}</strong><small>${esc(game.nameAr || game.description || "")}</small></span></div>
           </div>
           <div class="game-info">
-            <p>\${esc(game.description || "")}</p>
-            \${renderPriceArea(game)}
-            <a class="button button-card" href="\${esc(waUrl(game.message))}" target="_blank" rel="noopener">اسأل عن الباقات <span aria-hidden="true">↗</span></a>
+            <p>${esc(game.description || "")}</p>
+            ${renderPriceArea(game)}
+            <a class="button button-card" href="${esc(waUrl(game.message))}" target="_blank" rel="noopener">اسأل عن الباقات <span aria-hidden="true">↗</span></a>
           </div>
-        </article>\`;
+        </article>`;
     }).join("");
 
-    if ($("#gameCount")) $("#gameCount").textContent = \`\${String(visible.length).padStart(2, "0")} GAMES\`;
+    if ($("#gameCount")) $("#gameCount").textContent = `${String(visible.length).padStart(2, "0")} GAMES`;
     if ($("#emptyState")) $("#emptyState").hidden = visible.length > 0;
     attachImageFallbacks(grid);
     observeReveal(grid);
@@ -168,16 +168,16 @@
   const offers = C.offers || [];
   const dealsTrack = $("#dealsTrack");
   if (dealsTrack) {
-    dealsTrack.innerHTML = offers.map((offer) => \`
+    dealsTrack.innerHTML = offers.map((offer) => `
       <article class="deal-card reveal">
         <div class="deal-image">
-          \${image(offer.banner, offer.game, "", "lazy")}
+          ${image(offer.banner, offer.game, "", "lazy")}
           <span class="deal-overline">KIMO SELECT</span>
         </div>
-        <div class="deal-info"><span>\${esc(offer.game)}</span><h3>\${esc(offer.title || "شحن اللعبة")}</h3><p>\${esc(offer.description || "اسأل عن الباقة المتاحة")}</p>
-          <a class="button button-card" href="\${esc(waUrl(offer.message))}" target="_blank" rel="noopener">استفسر الآن <span aria-hidden="true">↗</span></a>
+        <div class="deal-info"><span>${esc(offer.game)}</span><h3>${esc(offer.title || "شحن اللعبة")}</h3><p>${esc(offer.description || "اسأل عن الباقة المتاحة")}</p>
+          <a class="button button-card" href="${esc(waUrl(offer.message))}" target="_blank" rel="noopener">استفسر الآن <span aria-hidden="true">↗</span></a>
         </div>
-      </article>\`).join("");
+      </article>`).join("");
     attachImageFallbacks(dealsTrack);
   }
   $("#dealPrev")?.addEventListener("click", () => dealsTrack?.scrollBy({ left: -320, behavior: "smooth" }));
@@ -232,7 +232,7 @@
     requestAnimationFrame(() => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
-      progress.style.width = \`\${percent}%\`;
+      progress.style.width = `${percent}%`;
       progressTicking = false;
     });
   };
