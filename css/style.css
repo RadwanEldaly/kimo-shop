@@ -986,3 +986,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .game-price-preview { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:42px; padding:8px 14px; border-bottom:1px solid rgba(255,255,255,.07); color:#aeb9c5; background:rgba(229,184,119,.035); font-size:.7rem; }
 .game-price-preview strong { color:var(--accent-strong); font-size:.75rem; font-weight:900; white-space:nowrap; }
 @media (max-width:700px) { .game-price-preview { min-height:45px; padding-inline:13px; font-size:.68rem; } .game-price-preview strong { font-size:.74rem; } }
+/* Clear, always-visible game pricing catalogue */
+#topups .section-heading h2 { max-width: 720px; }
+#topups .section-heading p { max-width: 620px; }
+#topups .catalog-toolbar > span:first-child { color: var(--accent-strong); font-weight: 800; }
+.game-price-preview { min-height: 48px; padding: 9px 14px; }
+.game-price-preview strong { color: #f2d09b; font-size: .82rem; }
+.price-empty { display:grid; gap:5px; padding:15px; border:1px solid rgba(229,184,119,.22); border-radius:13px; background:rgba(229,184,119,.055); }
+.price-empty strong { color:#f2d09b; font-size:.86rem; }
+.price-empty span { color:#aeb9c5; font-size:.76rem; line-height:1.7; }
+.price-group > summary { cursor:pointer; }
+.price-group[open] > summary { border-bottom:1px solid rgba(255,255,255,.08); }
+@media (max-width:700px) { .game-card.is-expanded { display:flex; flex-direction:column; width:100%; } .game-card.is-expanded .game-info { display:flex !important; } .game-card.is-expanded .game-image { height:clamp(140px,40vw,190px); } .game-expand-toggle { min-height:46px; } .game-info { padding:15px 14px 16px; } .price-group > summary { min-height:49px; } .price-group .price-row { min-height:56px; } }
