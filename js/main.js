@@ -20,9 +20,11 @@
     if (link.getAttribute("href") === "#") link.setAttribute("aria-disabled", "true");
   });
 
+  const assetUrl = (src) => src && /^assets\//.test(src) ? `/${src}?v=20261221-2` : src;
+
   const image = (src, alt, className = "", loading = "lazy") => {
     if (!src) return "";
-    return `<img class="${className}" src="${esc(src)}" alt="${esc(alt || "")}" loading="${loading}" decoding="async">`;
+    return `<img class="${className}" src="${esc(assetUrl(src))}" alt="${esc(alt || "")}" loading="${loading}" decoding="async">`;
   };
 
   const logo = (src, alt) => src
@@ -43,8 +45,8 @@
   const updateBrand = () => {
     $$("[data-store-name]").forEach((node) => node.textContent = C.storeName || "KIMO SHOP");
     $$("[data-store-name-ar]").forEach((node) => node.textContent = C.storeNameAr || "");
-    $$("[data-logo]").forEach((node) => { node.src = C.logo || "assets/logos/store-logo.webp"; node.alt = C.storeName || "KIMO SHOP"; });
-    $$("[data-logo-small]").forEach((node) => { node.src = C.logoSmall || C.logo || "assets/logos/store-logo-sm.webp"; node.alt = C.storeName || "KIMO SHOP"; });
+    $$("[data-logo]").forEach((node) => { node.src = assetUrl(C.logo || "assets/logos/store-logo.webp"); node.alt = C.storeName || "KIMO SHOP"; });
+    $$("[data-logo-small]").forEach((node) => { node.src = assetUrl(C.logoSmall || C.logo || "assets/logos/store-logo-sm.webp"); node.alt = C.storeName || "KIMO SHOP"; });
   };
 
   let activeHero = 0;
