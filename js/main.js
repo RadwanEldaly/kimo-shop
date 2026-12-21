@@ -180,6 +180,12 @@
     selectedPackage = {game,item,orderId:makeOrderId()};
     $("#checkoutGame").textContent = game.nameAr || game.name;
     $("#checkoutPackage").textContent = item.name || item.amount;
+    const checkoutImage = $("#checkoutGameImage");
+    if (checkoutImage) {
+      checkoutImage.src = assetUrl(game.banner || game.logo || "assets/logos/store-logo.webp");
+      checkoutImage.alt = `صورة ${game.nameAr || game.name}`;
+      checkoutImage.onerror = () => { checkoutImage.onerror = null; checkoutImage.src = assetUrl(game.logo || "assets/logos/store-logo.webp"); };
+    }
     $("#checkoutPrice").textContent = `${item.price} ${item.currency || "ج"}`;
     $("#checkoutAmount").textContent = item.price;
     $("#checkoutOrderId").textContent = selectedPackage.orderId;
