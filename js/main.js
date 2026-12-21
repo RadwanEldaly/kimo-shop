@@ -104,7 +104,7 @@
   const renderPriceArea = (game) => {
     const packages = Array.isArray(game.packages) ? game.packages : [];
     if (!packages.length) {
-      return `<div class="price-area"><span class="price-label">الباقات والأسعار</span><span class="price-pending">قريبًا</span></div>`;
+      return `<div class="price-empty"><strong>السعر حسب الطلب</strong><span>تواصل معنا على واتساب لمعرفة السعر والتوفر.</span></div>`;
     }
     const groups = packages.reduce((all, item) => {
       const title = item.group || "الباقات المتاحة";
@@ -112,7 +112,7 @@
       return all;
     }, {});
     return `<div class="price-groups" aria-label="باقات وأسعار ${esc(game.nameAr || game.name)}">${Object.entries(groups).map(([title, items], index) => `
-      <details class="price-group" ${index === 0 ? "open" : ""}>
+      <details class="price-group" open>
         <summary><span>${esc(title)}</span><small>${items.length} باقات</small></summary>
         <div class="price-list">${items.map((item) => `
           <div class="price-row ${item.featured ? "is-featured" : ""}">
@@ -131,24 +131,25 @@
       const visualClass = game.visual ? `visual-${esc(game.visual)}` : "";
       const numericPrices = (game.packages || []).map((item) => Number(item.price)).filter((price) => Number.isFinite(price) && price > 0);
       const pricePreview = numericPrices.length
-        ? `باقات من ${new Intl.NumberFormat("en-US").format(Math.min(...numericPrices))} ${esc(C.pricing?.currencyLabel || "ج.م")}`
-        : "السعر عند الطلب";
+        ? `تبدأ من ${new Intl.NumberFormat("en-US").format(Math.min(...numericPrices))} ${esc(C.pricing?.currencyLabel || "ج.م")}`
+        : "تواصل لمعرفة السعر";
+      const packageCount = (game.packages || []).length;
       const art = game.banner
         ? image(game.banner, game.name, "game-banner", index < 2 ? "eager" : "lazy")
         : game.visual === "tiktok"
           ? `<div class="visual-art tiktok-art"><span class="tiktok-mark">♪</span><span class="tiktok-word">TikTok</span></div>`
           : `<div class="visual-art abstract-art"><span>KIMO<br>GAMES</span></div>`;
       return `
-        <article class="game-card reveal ${visualClass} ${game.id === "pubg" ? "is-expanded" : ""}" data-game-id="${esc(game.id)}">
+        <article class="game-card reveal is-expanded ${visualClass}" data-game-id="${esc(game.id)}">
           <div class="game-image">
             ${art}
             <div class="game-image-shade"></div>
             <span class="game-service">${esc(game.service || "Top-up")}</span>
             <div class="game-card-brand">${logo(game.logo, game.name)}<span><strong>${esc(game.name)}</strong><small>${esc(game.nameAr || game.description || "")}</small></span></div>
           </div>
-          <div class="game-price-preview"><span>${esc((game.packages || []).length)} باقة</span><strong>${pricePreview}</strong></div>
-          <button class="game-expand-toggle" type="button" data-toggle-game aria-expanded="${game.id === "pubg" ? "true" : "false"}" aria-controls="game-info-${esc(game.id)}">
-            <span>${game.id === "pubg" ? "إخفاء الباقات" : "عرض الباقات والأسعار"}</span><span class="expand-icon" aria-hidden="true">${game.id === "pubg" ? "−" : "+"}</span>
+          <div class="game-price-preview"><span>${packageCount ? `${packageCount} باقة` : "خدمة حسب الطلب"}</span><strong>${pricePreview}</strong></div>
+          <button class="game-expand-toggle" type="button" data-toggle-game aria-expanded="true" aria-controls="game-info-${esc(game.id)}">
+            <span>إخفاء الباقات</span><span class="expand-icon" aria-hidden="true">−</span>
           </button>
           <div class="game-info" id="game-info-${esc(game.id)}">
             <p>${esc(game.description || "")}</p>
