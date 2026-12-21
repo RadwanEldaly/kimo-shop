@@ -981,3 +981,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .checkout-summary-main strong { font-size: 1rem; }
   .checkout-order b { font-size: .59rem; }
 }
+
+/* Visible price cue on every game card, including collapsed mobile cards */
+.game-price-preview { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:42px; padding:8px 14px; border-bottom:1px solid rgba(255,255,255,.07); color:#aeb9c5; background:rgba(229,184,119,.035); font-size:.7rem; }
+.game-price-preview strong { color:var(--accent-strong); font-size:.75rem; font-weight:900; white-space:nowrap; }
+@media (max-width:700px) { .game-price-preview { min-height:45px; padding-inline:13px; font-size:.68rem; } .game-price-preview strong { font-size:.74rem; } }
