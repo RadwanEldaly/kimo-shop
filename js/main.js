@@ -133,14 +133,17 @@
           ? `<div class="visual-art tiktok-art"><span class="tiktok-mark">♪</span><span class="tiktok-word">TikTok</span></div>`
           : `<div class="visual-art abstract-art"><span>KIMO<br>GAMES</span></div>`;
       return `
-        <article class="game-card reveal ${visualClass}" data-game-id="${esc(game.id)}">
+        <article class="game-card reveal ${visualClass} ${game.id === "pubg" ? "is-expanded" : ""}" data-game-id="${esc(game.id)}">
           <div class="game-image">
             ${art}
             <div class="game-image-shade"></div>
             <span class="game-service">${esc(game.service || "Top-up")}</span>
             <div class="game-card-brand">${logo(game.logo, game.name)}<span><strong>${esc(game.name)}</strong><small>${esc(game.nameAr || game.description || "")}</small></span></div>
           </div>
-          <div class="game-info">
+          <button class="game-expand-toggle" type="button" data-toggle-game aria-expanded="${game.id === "pubg" ? "true" : "false"}" aria-controls="game-info-${esc(game.id)}">
+            <span>${game.id === "pubg" ? "إخفاء الباقات" : "عرض الباقات والأسعار"}</span><span class="expand-icon" aria-hidden="true">${game.id === "pubg" ? "−" : "+"}</span>
+          </button>
+          <div class="game-info" id="game-info-${esc(game.id)}">
             <p>${esc(game.description || "")}</p>
             ${renderPriceArea(game)}
             <a class="button button-card" href="${esc(waUrl(game.message))}" target="_blank" rel="noopener">اسأل عن الباقات <span aria-hidden="true">↗</span></a>
@@ -188,6 +191,23 @@
     $("#checkoutName")?.focus();
   };
   grid?.addEventListener("click",(event)=>{
+    const toggle=event.target.closest("[data-toggle-game]");
+    if(toggle){
+      const card=toggle.closest(".game-card");
+      const expanded=!card.classList.contains("is-expanded");
+      if(window.matchMedia("(max-width: 700px)").matches){
+        $(".game-card.is-expanded",grid).forEach((item)=>{
+          item.classList.remove("is-expanded");
+          const control=$("[data-toggle-game]",item);
+          if(control){control.setAttribute("aria-expanded","false");control.querySelector("span").textContent="عرض الباقات والأسعار";control.querySelector(".expand-icon").textContent="+";}
+        });
+      }
+      card.classList.toggle("is-expanded",expanded);
+      toggle.setAttribute("aria-expanded",String(expanded));
+      toggle.querySelector("span").textContent=expanded?"إخفاء الباقات":"عرض الباقات والأسعار";
+      toggle.querySelector(".expand-icon").textContent=expanded?"−":"+";
+      return;
+    }
     const button=event.target.closest("[data-buy-game]");
     if(button) openCheckout(button.dataset.buyGame,button.dataset.buyPackage);
   });
