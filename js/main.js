@@ -20,7 +20,7 @@
     if (link.getAttribute("href") === "#") link.setAttribute("aria-disabled", "true");
   });
 
-  const assetUrl = (src) => src && /^assets\//.test(src) ? `/${src}?v=20261221-2` : src;
+  const assetUrl = (src) => src && /^assets\//.test(src) ? `/${src}?v=20261221-3` : src;
 
   const image = (src, alt, className = "", loading = "lazy") => {
     if (!src) return "";
@@ -129,6 +129,10 @@
     const visible = games.filter((game) => [game.name, game.nameAr, game.service, game.keywords].join(" ").toLocaleLowerCase().includes(query));
     grid.innerHTML = visible.map((game, index) => {
       const visualClass = game.visual ? `visual-${esc(game.visual)}` : "";
+      const numericPrices = (game.packages || []).map((item) => Number(item.price)).filter((price) => Number.isFinite(price) && price > 0);
+      const pricePreview = numericPrices.length
+        ? `باقات من ${new Intl.NumberFormat("en-US").format(Math.min(...numericPrices))} ${esc(C.pricing?.currencyLabel || "ج.م")}`
+        : "السعر عند الطلب";
       const art = game.banner
         ? image(game.banner, game.name, "game-banner", index < 2 ? "eager" : "lazy")
         : game.visual === "tiktok"
@@ -142,6 +146,7 @@
             <span class="game-service">${esc(game.service || "Top-up")}</span>
             <div class="game-card-brand">${logo(game.logo, game.name)}<span><strong>${esc(game.name)}</strong><small>${esc(game.nameAr || game.description || "")}</small></span></div>
           </div>
+          <div class="game-price-preview"><span>${esc((game.packages || []).length)} باقات</span><strong>${pricePreview}</strong></div>
           <button class="game-expand-toggle" type="button" data-toggle-game aria-expanded="${game.id === "pubg" ? "true" : "false"}" aria-controls="game-info-${esc(game.id)}">
             <span>${game.id === "pubg" ? "إخفاء الباقات" : "عرض الباقات والأسعار"}</span><span class="expand-icon" aria-hidden="true">${game.id === "pubg" ? "−" : "+"}</span>
           </button>
