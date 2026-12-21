@@ -146,7 +146,7 @@
             <span class="game-service">${esc(game.service || "Top-up")}</span>
             <div class="game-card-brand">${logo(game.logo, game.name)}<span><strong>${esc(game.name)}</strong><small>${esc(game.nameAr || game.description || "")}</small></span></div>
           </div>
-          <div class="game-price-preview"><span>${esc((game.packages || []).length)} باقات</span><strong>${pricePreview}</strong></div>
+          <div class="game-price-preview"><span>${esc((game.packages || []).length)} باقة</span><strong>${pricePreview}</strong></div>
           <button class="game-expand-toggle" type="button" data-toggle-game aria-expanded="${game.id === "pubg" ? "true" : "false"}" aria-controls="game-info-${esc(game.id)}">
             <span>${game.id === "pubg" ? "إخفاء الباقات" : "عرض الباقات والأسعار"}</span><span class="expand-icon" aria-hidden="true">${game.id === "pubg" ? "−" : "+"}</span>
           </button>
