@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
       title: "اشحن لعبتك. وارجع للماتش.",
       text: "اختار لعبتك، ابعت طلبك على واتساب، وتابع معانا من غير خطوات معقدة.",
       game: "Call of Duty Mobile",
-      banner: "assets/games/banners/codm-wide.jpg",
+      banner: "assets/games/banners/codm-official.webp",
       logo: "assets/logos/store-logo-sm.webp",
       cta: "اطلب شحنك",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن شحن Call of Duty Mobile (CP)."
@@ -40,7 +40,7 @@ window.SITE_CONFIG = {
       title: "جهّز الـ loadout قبل النزول.",
       text: "شحن PUBG Mobile UC — اسأل عن الباقات المتاحة والسعر الحالي.",
       game: "PUBG Mobile",
-      banner: "assets/games/banners/pubg-wide.jpg",
+      banner: "assets/games/banners/pubg-official.webp",
       logo: "assets/logos/pubg-logo.webp",
       cta: "اطلب UC",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن شحن PUBG Mobile UC."
@@ -50,7 +50,7 @@ window.SITE_CONFIG = {
       title: "اللعبة جاهزة. ناقصك الشحن.",
       text: "شحن Free Fire Diamonds — ابعتلنا واستفسر عن المتاح.",
       game: "Free Fire",
-      banner: "assets/games/banners/freefire-wide.jpg",
+      banner: "assets/games/banners/freefire-official.webp",
       logo: "assets/logos/freefire-logo.webp",
       cta: "اطلب Diamonds",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن شحن Free Fire Diamonds."
@@ -60,7 +60,7 @@ window.SITE_CONFIG = {
       title: "خلّي تشكيلتك أقوى.",
       text: "استفسر عن خدمات EA SPORTS FC والباقات المتاحة.",
       game: "EA SPORTS FC",
-      banner: "assets/games/banners/eafc-wide.webp",
+      banner: "assets/games/banners/eafc-official.webp",
       logo: "assets/logos/eafc-logo.webp",
       cta: "استفسر عن EA FC",
       message: "أهلاً KIMO SHOP، محتاج استفسر عن خدمات EA SPORTS FC."
@@ -73,7 +73,7 @@ window.SITE_CONFIG = {
       nameAr: "كول أوف ديوتي موبايل",
       service: "CP",
       description: "اشحن نقاط CP وارجع للمنافسة.",
-      banner: "assets/games/banners/codm-wide.jpg",
+      banner: "assets/games/banners/codm-official.webp",
       logo: null,
       keywords: "codm call of duty كول اوف ديوتي كود cp",
       packages: [],
@@ -85,7 +85,7 @@ window.SITE_CONFIG = {
       nameAr: "ببجي موبايل",
       service: "UC",
       description: "شحن UC لباقات PUBG Mobile.",
-      banner: "assets/games/banners/pubg-wide.jpg",
+      banner: "assets/games/banners/pubg-official.webp",
       logo: "assets/logos/pubg-logo.webp",
       keywords: "pubg ببجي uc",
       packages: [
@@ -202,7 +202,7 @@ window.SITE_CONFIG = {
       nameAr: "فري فاير",
       service: "Diamonds",
       description: "شحن Diamonds لخدمات Free Fire.",
-      banner: "assets/games/banners/freefire-wide.jpg",
+      banner: "assets/games/banners/freefire-official.webp",
       logo: "assets/logos/freefire-logo.webp",
       keywords: "free fire freefire فري فاير diamonds دايموندز",
       packages: [
@@ -336,7 +336,7 @@ window.SITE_CONFIG = {
       nameAr: "إي إيه سبورتس إف سي",
       service: "Points / Coins",
       description: "خدمات ونقاط EA SPORTS FC.",
-      banner: "assets/games/banners/eafc-wide.webp",
+      banner: "assets/games/banners/eafc-official.webp",
       logo: "assets/logos/eafc-logo.webp",
       keywords: "ea fc fifa فيفا coins points",
       packages: [
@@ -437,7 +437,7 @@ window.SITE_CONFIG = {
       nameAr: "بيس موبايل",
       service: "Coins",
       description: "شحن كوينز eFootball وباقات الباس والاشتراكات.",
-      banner: "",
+      banner: "assets/games/banners/efootball-official.webp",
       logo: null,
       visual: "efootball",
       keywords: "efootball pes بيس بيس موبايل كوينز coins match pass",
@@ -581,28 +581,28 @@ window.SITE_CONFIG = {
       game: "Call of Duty Mobile",
       title: "شحن CP",
       description: "اسأل عن الباقات المتاحة",
-      banner: "assets/games/banners/codm-wide.jpg",
+      banner: "assets/games/banners/codm-official.webp",
       message: "أهلاً KIMO SHOP، ممكن أعرف باقات شحن Call of Duty Mobile؟"
     },
     {
       game: "PUBG Mobile",
       title: "شحن UC",
       description: "اسأل عن الأسعار الحالية",
-      banner: "assets/games/banners/pubg-wide.jpg",
+      banner: "assets/games/banners/pubg-official.webp",
       message: "أهلاً KIMO SHOP، ممكن أعرف باقات PUBG Mobile UC؟"
     },
     {
       game: "Free Fire",
       title: "شحن Diamonds",
       description: "اسأل عن الباقات المتاحة",
-      banner: "assets/games/banners/freefire-wide.jpg",
+      banner: "assets/games/banners/freefire-official.webp",
       message: "أهلاً KIMO SHOP، ممكن أعرف باقات Free Fire Diamonds؟"
     },
     {
       game: "EA SPORTS FC",
       title: "خدمات EA FC",
       description: "اسأل عن المتاح",
-      banner: "assets/games/banners/eafc-wide.webp",
+      banner: "assets/games/banners/eafc-official.webp",
       message: "أهلاً KIMO SHOP، ممكن أعرف خدمات EA SPORTS FC؟"
     }
   ],
