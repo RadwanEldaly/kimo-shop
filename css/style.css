@@ -998,3 +998,31 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .price-group > summary { cursor:pointer; }
 .price-group[open] > summary { border-bottom:1px solid rgba(255,255,255,.08); }
 @media (max-width:700px) { .game-card.is-expanded { display:flex; flex-direction:column; width:100%; } .game-card.is-expanded .game-info { display:flex !important; } .game-card.is-expanded .game-image { height:clamp(140px,40vw,190px); } .game-expand-toggle { min-height:46px; } .game-info { padding:15px 14px 16px; } .price-group > summary { min-height:49px; } .price-group .price-row { min-height:56px; } }
+
+/* Hard visibility fallback: catalog must never depend on reveal animation JS. */
+#topups,
+#topups .section-heading,
+#topups .catalog-toolbar,
+#topups #gamesGrid,
+#topups .game-card,
+#topups .game-card.reveal {
+  visibility: visible !important;
+}
+#topups .game-card.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+#topups #gamesGrid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 980px) {
+  #topups #gamesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  #topups #gamesGrid { grid-template-columns: minmax(0, 1fr); }
+  #topups .game-card,
+  #topups .game-card.is-expanded { display: flex !important; }
+  #topups .game-card .game-info { display: flex !important; }
+}
